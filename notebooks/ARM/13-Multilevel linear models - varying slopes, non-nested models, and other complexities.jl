@@ -452,7 +452,7 @@ earn_mm = fit(MixedModel, @formula(log_earn ~ height + (1 + height | eth)), earn
 earn_c_mm = fit(MixedModel, @formula(log_earn ~ c_height + (1 + c_height | eth)), earnings; REML=true)
 
 # ╔═╡ 05acb010-62c4-5114-8a3e-df5a1a7c5022
-md" ##### Estimates using Turing.jl, with height from the mean. The posterior distribution averages over the standard deviations and the correlation, so it has no such edge. Four groups say little about them, so the priors matter: half-normal with scale 1 for the intercepts and 0.1 for the slopes. A higher `delta` prevents divergent transitions."
+md" ##### Estimates using Turing.jl, with height from the mean. The posterior distribution averages over the standard deviations and the correlation, so it has no such edge. Four groups say little about them, so the priors matter: half-normal with scale 1 for the intercepts and 0.1 for the slopes. A higher `delta` reduces the number of divergent transitions. With 0.99 a run can still have some, and so can a run of Stan."
 
 # ╔═╡ 919cd83a-85fa-52f1-b075-a801f87d0143
 begin
