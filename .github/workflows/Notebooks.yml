@@ -29,7 +29,7 @@ jobs:
         version:
           - '1'
         group:
-          - { name: '03-08', notebooks: 'ARM/03,ARM/04,ARM/05,ARM/06,ARM/07,ARM/08' }
+          - { name: '03-09', notebooks: 'ARM/03,ARM/04,ARM/05,ARM/06,ARM/07,ARM/08,ARM/09' }
     env:
       ARM_NOTEBOOKS: ${{ matrix.group.notebooks }}
       ARM_NTASKS: "4"
