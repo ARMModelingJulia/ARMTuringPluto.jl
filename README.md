@@ -9,7 +9,7 @@ This project contains Pluto notebooks with Julia versions of the examples in ["D
 
 The models are fitted with [Turing.jl](https://github.com/TuringLang/Turing.jl). They are translations of the Stan models in [ARMCmdStanPluto.jl](https://github.com/ARMModelingJulia/ARMCmdStanPluto.jl), and each notebook shows the Stan program above its translation. Support functions and datasets come from [ARMModeling.jl](https://github.com/ARMModelingJulia/ARMModeling.jl), which is loaded by [ARMTuringPlutoSupport.jl](https://github.com/ARMModelingJulia/ARMTuringPlutoSupport.jl). Plots use (Cairo)Makie.jl; least squares fits use GLM.jl.
 
-The chapters are translated one by one; chapters 3 to 10 and 12 are done. [`docs/Todo.md`](docs/Todo.md) has the state of the notebooks, and [`docs/Translation.md`](docs/Translation.md) shows how a Stan program is translated.
+The chapters are translated one by one; chapters 3 to 10, 12 and 13 are done. [`docs/Todo.md`](docs/Todo.md) has the state of the notebooks, and [`docs/Translation.md`](docs/Translation.md) shows how a Stan program is translated.
 
 ## Usage
 
