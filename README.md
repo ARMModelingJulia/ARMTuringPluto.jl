@@ -15,10 +15,9 @@ There are notebooks for chapters 2 to 14 and 16 to 25; chapters 2 and 11 have no
 
 The notebooks need Julia 1.11 or later. They don't need Stan.
 
-1. Until ARMModeling.jl and ARMTuringPlutoSupport.jl are registered, all three projects have to be next to each other in `~/.julia/dev`, without `.jl` in the folder names; `[sources]` in `Project.toml` points to them:
+1. ARMModeling.jl is registered, so step 2 installs it. Until ARMTuringPlutoSupport.jl is registered, it has to be next to this project in `~/.julia/dev`, without `.jl` in the folder names; `[sources]` in `Project.toml` points to it:
 
 ```
-~/.julia/dev/ARMModeling
 ~/.julia/dev/ARMTuringPlutoSupport
 ~/.julia/dev/ARMTuringPluto
 ```
