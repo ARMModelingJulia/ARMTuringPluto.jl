@@ -11,8 +11,9 @@ The notebooks follow those of [ARMCmdStanPluto.jl](https://github.com/ARMModelin
 - [x] 7: four models, 0.07 standard deviations.
 - [x] 8: six fits, of which five are compared with Stan: 0.05 standard deviations. The fake data of section 8.1 are not compared: with five points the posterior has no finite variance.
 - [x] 9: 16 fits of one model, 0.05 standard deviations.
+- [x] 10: 11 fits of three models, 0.06 standard deviations.
 
 ## To do
 
-- [ ] The other chapters with Stan models: 10, 12 to 14 and 16 to 25.
+- [ ] The other chapters with Stan models: 12 to 14 and 16 to 25.
 - [ ] Timings of the chapters, in the table [Results per chapter of ARMModeling.jl](https://armmodelingjulia.github.io/ARMModeling.jl/dev/results/).
