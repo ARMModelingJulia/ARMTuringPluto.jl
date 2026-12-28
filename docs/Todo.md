@@ -4,6 +4,7 @@ The notebooks follow those of [ARMCmdStanPluto.jl](https://github.com/ARMModelin
 
 ## Done
 
+- [x] 2: no models. The notebook is that of ARMCmdStanPluto.jl.
 - [x] 3: five fits of three models. The largest difference between the posterior means is 0.05 standard deviations with Stan, and 0.04 standard errors with least squares (27 December 2026, Julia 1.13.1, Turing.jl 0.49.1, CmdStan 2.40.0). The runs have no fixed seed, so new runs differ slightly.
 - [x] 4: 27 fits of two models. The largest difference with Stan is 0.06 standard deviations.
 - [x] 5: 32 fits, of which 19 are compared with Stan. The largest difference is 0.06 standard deviations.
