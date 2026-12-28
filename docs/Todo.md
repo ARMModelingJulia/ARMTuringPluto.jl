@@ -19,14 +19,13 @@ The notebooks follow those of [ARMCmdStanPluto.jl](https://github.com/ARMModelin
 - [x] 14: two models, 0.06 standard deviations.
 - [x] 16: ten fits of nine models, 0.08 standard deviations. The short runs of sections 16.3 and 16.4 and the run with other starting values are not compared.
 - [x] 18: five fits of four models, 0.07 standard deviations. The Gibbs and Metropolis samplers of the book are written out in Julia.
-- [x] 19: 15 fits of ten models, of which 13 are compared with Stan. The largest difference is 0.42 standard deviations, for the pilots with parameter expansion, and it comes from the run of Stan: with 80,000 draws in both the largest is 0.01. The form with a redundant mean mixes slowly in both samplers and differed by 0.23 for `sigma_eta`, and by 0.07 with 20,000 draws. All other models are within 0.1. The chains of the forms with redundant means don't converge, in Stan neither, so only the parameters that the data determine are compared.
+- [x] 19: 15 fits of eleven models, of which 13 are compared with Stan. The largest difference is 0.42 standard deviations, for the pilots with parameter expansion, and it comes from the run of Stan: with 80,000 draws in both the largest is 0.01. The form with a redundant mean mixes slowly in both samplers and differed by 0.23 for `sigma_eta`, and by 0.07 with 20,000 draws. All other models are within 0.1. The chains of the forms with redundant means don't converge, in Stan neither, so only the parameters that the data determine are compared.
 - [x] 20: two fits of one model, 0.06 standard deviations.
-- [x] 21: six fits of four models, 0.07 standard deviations.
+- [x] 21: six fits of four models, 0.10 standard deviations.
 - [x] 22: one model, 0.04 standard deviations.
 - [x] 24: four models, 0.08 standard deviations.
 - [x] 25: three fits of two models, 0.04 standard deviations. The random imputations are not compared.
 
 ## To do
 
-- [ ] The other chapters with Stan models: 17 to 25.
 - [ ] Timings of the chapters, in the table [Results per chapter of ARMModeling.jl](https://armmodelingjulia.github.io/ARMModeling.jl/dev/results/).

@@ -133,7 +133,8 @@ begin
 		mu = intercepts(U, (; g_0, g, sigma_a, eta)).a[county]
 		if size(X, 2) > 0
 			b ~ filldist(Flat(), size(X, 2))
-			mu = mu .+ X * b
+			# Written out, because `X * b` is slow with ReverseDiff
+			mu = mu .+ sum(b[k] .* X[:, k] for k in axes(X, 2))
 		end
 		@addlogprob! sum(logpdf.(Normal.(mu, sigma_y), y))
 	end
