@@ -17,6 +17,7 @@ The notebooks follow those of [ARMCmdStanPluto.jl](https://github.com/ARMModelin
 - [x] 14: two models, 0.06 standard deviations.
 - [x] 16: ten fits of nine models, 0.08 standard deviations. The short runs of sections 16.3 and 16.4 and the run with other starting values are not compared.
 - [x] 18: five fits of four models, 0.07 standard deviations. The Gibbs and Metropolis samplers of the book are written out in Julia.
+- [x] 21: six fits of four models, 0.07 standard deviations.
 
 ## To do
 
