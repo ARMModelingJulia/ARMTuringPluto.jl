@@ -18,7 +18,8 @@ env:
 
 jobs:
   notebooks:
-    # Each group of notebooks is a job on its own runner.
+    # The notebooks are split over 4 jobs that run in parallel, each on its own runner.
+    # Chapter 17 is by far the slowest, so it has a job to itself.
     # A notebook that is not in one of the groups does not run: add new chapters here.
     name: Chapters ${{ matrix.group.name }}
     runs-on: ubuntu-latest
@@ -29,8 +30,10 @@ jobs:
         version:
           - '1'
         group:
-          - { name: '03-10', notebooks: 'ARM/03,ARM/04,ARM/05,ARM/06,ARM/07,ARM/08,ARM/09,ARM/10' }
-          - { name: '12-16', notebooks: 'ARM/12,ARM/13,ARM/14,ARM/16' }
+          - { name: '02-10', notebooks: 'ARM/02,ARM/03,ARM/04,ARM/05,ARM/06,ARM/07,ARM/08,ARM/09,ARM/10' }
+          - { name: '11-16', notebooks: 'ARM/11,ARM/12,ARM/13,ARM/14,ARM/16' }
+          - { name: '17', notebooks: 'ARM/17' }
+          - { name: '18-25', notebooks: 'ARM/18,ARM/19,ARM/20,ARM/21,ARM/22,ARM/23,ARM/24,ARM/25' }
     env:
       ARM_NOTEBOOKS: ${{ matrix.group.notebooks }}
       ARM_NTASKS: "4"
