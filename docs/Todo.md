@@ -15,8 +15,9 @@ The notebooks follow those of [ARMCmdStanPluto.jl](https://github.com/ARMModelin
 - [x] 12: five fits of five models. The largest difference with Stan is 0.05 standard deviations.
 - [x] 13: six fits of four models. The largest difference with Stan is 0.09 standard deviations.
 - [x] 14: two models, 0.06 standard deviations.
+- [x] 16: ten fits of nine models, 0.08 standard deviations. The short runs of sections 16.3 and 16.4 and the run with other starting values are not compared.
 
 ## To do
 
-- [ ] The other chapters with Stan models: 16 to 25.
+- [ ] The other chapters with Stan models: 17 to 25.
 - [ ] Timings of the chapters, in the table [Results per chapter of ARMModeling.jl](https://armmodelingjulia.github.io/ARMModeling.jl/dev/results/).
