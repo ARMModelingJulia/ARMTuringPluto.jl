@@ -23,6 +23,7 @@ The notebooks follow those of [ARMCmdStanPluto.jl](https://github.com/ARMModelin
 - [x] 20: two fits of one model, 0.06 standard deviations.
 - [x] 21: six fits of four models, 0.10 standard deviations.
 - [x] 22: one model, 0.04 standard deviations.
+- [x] 23: six fits of six models, 0.09 standard deviations.
 - [x] 24: four models, 0.08 standard deviations.
 - [x] 25: three fits of two models, 0.04 standard deviations. The random imputations are not compared.
 
