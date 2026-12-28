@@ -1,0 +1,77 @@
+name: Notebooks
+
+# Runs every notebook top to bottom (test/runtests.jl), weekly and on demand,
+# without the comparison with Stan. The weekly run catches breakage from new
+# versions of the registered packages.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 4 * * 0'   # Sundays 04:00 UTC
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PROJECT: ARMTuringPluto
+
+jobs:
+  notebooks:
+    # Each group of notebooks is a job on its own runner.
+    # A notebook that is not in one of the groups does not run: add new chapters here.
+    name: Chapters ${{ matrix.group.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        version:
+          - '1'
+        group:
+          - { name: '03', notebooks: 'ARM/03' }
+    env:
+      ARM_NOTEBOOKS: ${{ matrix.group.notebooks }}
+      ARM_NTASKS: "4"
+      JULIA_NUM_GC_THREADS: "1"
+      # test/runtests.jl writes one log per notebook under mktempdir()
+      # (not a hidden folder: upload-artifact skips those)
+      TMPDIR: ${{ github.workspace }}/nblogs
+    steps:
+      # The notebooks activate ~/.julia/dev/<project>: check it out and link it there.
+      # ARMModeling and ARMTuringPlutoSupport are cloned next to it until they are
+      # registered ([sources] in Project.toml); this needs both to be public.
+      - uses: actions/checkout@v7
+        with:
+          path: ${{ env.PROJECT }}
+      - name: Link the project into ~/.julia/dev
+        run: |
+          mkdir -p ~/.julia/dev
+          ln -s "$GITHUB_WORKSPACE/$PROJECT" ~/.julia/dev/$PROJECT
+          for p in ARMModeling ARMTuringPlutoSupport; do
+            git clone --depth 1 https://github.com/ARMModelingJulia/$p.jl.git "$GITHUB_WORKSPACE/$p"
+            ln -s "$GITHUB_WORKSPACE/$p" ~/.julia/dev/$p
+          done
+      # Before the first use of Julia: without TMPDIR the cache step can't update the registry
+      - name: Create the log folder
+        run: mkdir -p "$TMPDIR"
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: ${{ matrix.version }}
+      # One cache for all jobs: they install the same project
+      - uses: julia-actions/cache@v3
+        with:
+          include-matrix: false
+      - name: Install the project's packages
+        run: |
+          julia --project=$HOME/.julia/dev/$PROJECT -e 'using Pkg; Pkg.instantiate()'
+      - name: Run the notebooks
+        working-directory: ${{ env.PROJECT }}
+        run: julia --project=$HOME/.julia/dev/$PROJECT test/runtests.jl
+      - name: Upload the notebook logs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: notebook-logs-${{ matrix.group.name }}
+          path: ${{ env.TMPDIR }}/**/*.log
+          retention-days: 14
