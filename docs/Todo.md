@@ -13,7 +13,7 @@ The notebooks follow those of [ARMCmdStanPluto.jl](https://github.com/ARMModelin
 - [x] 9: 16 fits of one model, 0.05 standard deviations.
 - [x] 10: 11 fits of three models, 0.06 standard deviations.
 - [x] 12: five fits of five models. The largest difference with Stan is 0.05 standard deviations.
-- [x] 13: six fits of four models. The largest difference with Stan is 0.09 standard deviations.
+- [x] 13: six fits of four models. The largest difference with Stan is 0.09 standard deviations. The fit of the earnings by ethnicity, with only four groups, has divergent transitions in some runs, with Stan too, and in a second run `G.1.1` differed by 0.14. With 40,000 draws and `delta` 0.999 the largest difference for this model is 0.02.
 - [x] 14: two models, 0.06 standard deviations.
 - [x] 16: ten fits of nine models, 0.08 standard deviations. The short runs of sections 16.3 and 16.4 and the run with other starting values are not compared.
 
