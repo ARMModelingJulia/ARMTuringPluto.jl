@@ -19,6 +19,7 @@ The notebooks follow those of [ARMCmdStanPluto.jl](https://github.com/ARMModelin
 - [x] 18: five fits of four models, 0.07 standard deviations. The Gibbs and Metropolis samplers of the book are written out in Julia.
 - [x] 20: two fits of one model, 0.06 standard deviations.
 - [x] 21: six fits of four models, 0.07 standard deviations.
+- [x] 22: one model, 0.04 standard deviations.
 
 ## To do
 
