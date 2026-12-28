@@ -32,3 +32,5 @@ Turing takes the constraint of a parameter from the support of its prior, and ad
 In a model with a matrix of predictors, `mu = a_c .+ Q * theta` is computed once, before the loop over the observations.
 
 Stan does not normalize a prior with bounds, and `truncated` and `Uniform` do. That makes no difference when the bounds and the parameters of the prior are fixed numbers, as in the table. When they are estimated, it changes the posterior.
+
+A variable of the notebook must not have the name of a parameter. Pluto reads `beta ~ Normal(0, 1)` inside a model as a use of the notebook's `beta`, so a cell such as `beta = Matrix(post)` gives a "Cyclic references" error in Pluto. Running the notebook as a script does not show it.

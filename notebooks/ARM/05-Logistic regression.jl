@@ -910,7 +910,7 @@ end
 wells_a_df = posterior_df(wells_a_fit)
 
 # ╔═╡ eabc2a95-9ad6-4a8f-9df3-050612893b1f
-beta = Matrix(wells_a_df)
+beta_draws = Matrix(wells_a_df)
 
 # ╔═╡ 50b08d0f-a9fe-44f0-bb13-dd187fe8d121
 log_lik = loglik(θ -> log_lik_terms(wells_a_X, wells.switch, θ), wells_a_fit)
