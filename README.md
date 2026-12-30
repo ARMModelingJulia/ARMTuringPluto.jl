@@ -7,7 +7,7 @@
 
 This project contains Pluto notebooks with Julia versions of the examples in ["Data Analysis Using Regression and Multilevel/Hierarchical Models" (`ARM`)](http://www.stat.columbia.edu/~gelman/arm/) by Andrew Gelman and Jennifer Hill. The notebooks are intended to be used in conjunction with the book and follow its R scripts chapter by chapter.
 
-The models are fitted with [Turing.jl](https://github.com/TuringLang/Turing.jl). They are translations of the Stan models in [ARMCmdStanPluto.jl](https://github.com/ARMModelingJulia/ARMCmdStanPluto.jl), and each notebook shows the Stan program above its translation. Support functions and datasets come from [ARMModeling.jl](https://github.com/ARMModelingJulia/ARMModeling.jl), which is loaded by [ARMTuringPlutoSupport.jl](https://github.com/ARMModelingJulia/ARMTuringPlutoSupport.jl). Plots use (Cairo)Makie.jl; least squares fits use GLM.jl.
+The models are fitted with [Turing.jl](https://github.com/TuringLang/Turing.jl). They are translations of the Stan models in [ARMCmdStanPluto.jl](https://github.com/ARMModelingJulia/ARMCmdStanPluto.jl), and each notebook shows the Stan program above its translation. Support functions and datasets come from [ARMModeling.jl](https://github.com/ARMModelingJulia/ARMModeling.jl); the functions for this sampler are an extension of it, which Julia loads when a notebook has `using ARMModeling, Turing, MCMCChains`. Plots use (Cairo)Makie.jl; least squares fits use GLM.jl.
 
 There are notebooks for chapters 2 to 14 and 16 to 25; chapters 2 and 11 have no models. [`docs/Todo.md`](docs/Todo.md) has the state of the notebooks, and [`docs/Translation.md`](docs/Translation.md) shows how a Stan program is translated.
 
@@ -15,11 +15,10 @@ There are notebooks for chapters 2 to 14 and 16 to 25; chapters 2 and 11 have no
 
 The notebooks need Julia 1.11 or later. They don't need Stan.
 
-1. ARMModeling.jl is registered, so step 2 installs it. Until ARMTuringPlutoSupport.jl is registered, it has to be next to this project in `~/.julia/dev`, without `.jl` in the folder names; `[sources]` in `Project.toml` points to it:
+1. Put this project in `~/.julia/dev`, without `.jl` in the folder name, because the notebooks activate it there:
 
 ```
-~/.julia/dev/ARMTuringPlutoSupport
-~/.julia/dev/ARMTuringPluto
+$ git clone https://github.com/ARMModelingJulia/ARMTuringPluto.jl.git ~/.julia/dev/ARMTuringPluto
 ```
 
 2. Install the dependencies:
