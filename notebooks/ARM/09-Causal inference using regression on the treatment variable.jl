@@ -20,7 +20,7 @@ begin
     using CairoMakie
 
     # Include basic packages
-    using ARMTuringPlutoSupport
+    using ARMModeling, Turing, MCMCChains
 end
 
 # ╔═╡ 9d02edaf-c76e-5742-86c7-efedaae3110d

@@ -21,7 +21,8 @@ begin
     using CairoMakie
 
     # Include basic packages
-    using ARMTuringPlutoSupport
+    using ARMModeling, Turing, MCMCChains
+    using Turing.Bijectors: ordered
 end
 
 # ╔═╡ 47b65120-0844-51c3-8762-f21fed74ebb1
